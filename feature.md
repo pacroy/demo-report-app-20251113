@@ -15,7 +15,7 @@
 ## Prompt template
 ```
 Here is the schema for a database:
-create table employee (
+create table employees (
   id bigint primary key generated always as identity,
   name text,
   department text,
