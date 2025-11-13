@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Report Generator</h1>
+            <p class="subtitle">Ask questions about employee data in natural language</p>
+        </header>
+
+        <main>
+            <div class="query-section">
+                <h2>Enter Your Question</h2>
+                <form id="reportForm">
+                    <textarea 
+                        id="questionInput" 
+                        name="question" 
+                        rows="4" 
+                        placeholder="Example: Show me all employees in the IT department with salary greater than 60000"
+                        required
+                    ></textarea>
+                    <button type="submit" id="generateBtn">Generate Report</button>
+                </form>
+            </div>
+
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating SQL query and fetching results...</p>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <h3>Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="query-display">
+                    <h3>Generated SQL Query</h3>
+                    <pre id="sqlQuery"></pre>
+                </div>
+
+                <div class="results-display">
+                    <h3>Query Results <span id="rowCount" class="row-count"></span></h3>
+                    <div id="resultsTable"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenAI and Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
